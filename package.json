@@ -7,7 +7,7 @@
     "lint": "echo 'No linters configured'"
   },
   "engines": {
-    "node": "20.x"
+    "node": "24.x"
   },
   "devDependencies": {
     "http-server": "^14.1.1"
