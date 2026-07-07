@@ -3,8 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "start": "node server.js",
-    "serve:ssl": "http-server -p 8443 --ssl --cert localhost+2.pem --key localhost+2-key.pem",
+    "start": "npx http-server -p 8080",
     "lint": "echo 'No linters configured'"
   },
   "engines": {
