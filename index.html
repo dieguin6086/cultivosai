@@ -1,0 +1,335 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<meta name="description" content="CultivosAI es una app de análisis predictivo para cultivos que combina datos de suelo, clima, genética y nutrición en una interfaz PWA lista para comercializar." />
+<meta name="theme-color" content="#0f172a" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="CultivosAI" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icon.svg" />
+<link rel="mask-icon" href="icon-maskable.svg" color="#38bdf8" />
+<title>CultivosAI - Análisis predictivo</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar hero-bar">
+      <div class="brand-header">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgSky" x1="0" y1="0" x2="96" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#94e6ff" />
+                <stop offset="1" stop-color="#38bdf8" />
+              </linearGradient>
+              <linearGradient id="bgField" x1="24" y1="46" x2="72" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#0f766e" />
+                <stop offset="1" stop-color="#22c55e" />
+              </linearGradient>
+              <linearGradient id="sunGradient" x1="72" y1="10" x2="84" y2="22" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#fde68a" />
+                <stop offset="1" stop-color="#f97316" />
+              </linearGradient>
+              <filter id="shadow" x="0" y="0" width="120" height="120" filterUnits="userSpaceOnUse">
+                <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.25" />
+              </filter>
+            </defs>
+            <rect width="96" height="96" rx="20" fill="#0f172a" />
+            <path d="M0 0H96V46C96 46 88 34 68 32C48 30 30 38 18 40C6 42 0 46 0 46V0Z" fill="url(#bgSky)" />
+            <circle cx="76" cy="18" r="12" fill="url(#sunGradient)" />
+            <circle cx="72" cy="14" r="3" fill="#ffffff" opacity="0.7" />
+            <path d="M4 46H92V96H4V46Z" fill="url(#bgField)" />
+            <path d="M4 58C16 54 30 52 44 52C58 52 70 54 92 58" stroke="#6ee7b7" stroke-width="3" stroke-linecap="round" />
+            <path d="M4 68C16 64 30 62 44 62C58 62 70 64 92 68" stroke="#a7f3d0" stroke-width="3" stroke-linecap="round" />
+            <path d="M14 66C18 64 24 64 28 66" stroke="#ffffff" stroke-width="1.7" opacity="0.8" stroke-linecap="round" />
+            <path d="M14 74C18 72 24 72 28 74" stroke="#ffffff" stroke-width="1.7" opacity="0.6" stroke-linecap="round" />
+            <path d="M22 44C26 40 34 36 42 36C50 36 58 40 62 46" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+            <path d="M24 32C30 24 40 20 50 22C60 24 68 30 70 38" stroke="#ffffff" stroke-width="1.2" opacity="0.65" fill="none" />
+            <path d="M41 26C37 30 34 36 36 42C38 48 44 52 50 52C56 52 62 48 64 42C66 36 63 30 59 26C55 22 47 20 41 26Z" fill="#fde68a" />
+            <path d="M39 26C36 24 35 20 36 17C37 14 40 12 44 11C48 10 52 12 54 14C56 16 57 20 56 24C55 28 52 30 49 31C46 32 43 31 39 26Z" fill="#fcd34d" />
+            <path d="M36 26C32 25 28 21 25 17C22 13 23 9 27 8C31 7 36 9 38 12C40 15 40 19 39 23C38 25 37 26 36 26Z" fill="#d97706" opacity="0.95" />
+            <path d="M44 36C41 34 38 34 36 36C34 38 33 42 35 44C37 46 42 46 45 44C48 42 48 38 44 36Z" fill="#e2e8f0" />
+            <path d="M42 36C41 32 42 28 45 26C48 24 52 24 55 26C58 28 59 32 58 36C57 40 53 42 49 42C46 42 43 40 42 36Z" fill="#fde68a" opacity="0.8" />
+            <path d="M32 44C32 40 34 36 38 34C42 32 48 32 52 34C56 36 58 40 56 44C54 48 50 50 46 50C42 50 34 48 32 44Z" fill="#a7f3d0" />
+            <path d="M32 44L28 60L28 72C28 76 30 78 34 78H40C44 78 46 76 46 72L44 60L40 44H32Z" fill="#1e293b" />
+            <path d="M34 58C34 62 36 66 40 66C44 66 46 62 46 58C46 54 44 52 40 52C36 52 34 54 34 58Z" fill="#fef3c7" />
+            <path d="M38 58C38 54 40 50 44 50C48 50 50 54 50 58C50 62 48 64 44 64C40 64 38 62 38 58Z" fill="#a855f7" />
+            <path d="M24 82C24 80 26 78 28 78H34C36 78 38 80 38 82V86C38 88 36 90 34 90H28C26 90 24 88 24 86V82Z" fill="#0f172a" />
+            <path d="M42 82C42 80 44 78 46 78H52C54 78 56 80 56 82V86C56 88 54 90 52 90H46C44 90 42 88 42 86V82Z" fill="#0f172a" />
+            <path d="M24 82L30 74" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M42 82L48 74" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M18 54C16 50 18 46 22 44C26 42 32 44 34 48C36 52 34 56 30 58C26 60 20 58 18 54Z" fill="#22c55e" opacity="0.8" />
+            <path d="M72 54C74 50 72 46 68 44C64 42 58 44 56 48C54 52 56 56 60 58C64 60 70 58 72 54Z" fill="#22c55e" opacity="0.8" />
+            <path d="M14 74C18 70 26 69 32 72" stroke="#fef08a" stroke-width="1.2" opacity="0.7" />
+            <path d="M62 74C66 70 74 69 80 72" stroke="#fef08a" stroke-width="1.2" opacity="0.7" />
+          </svg>
+        </div>
+        <div>
+          <h1>CultivosAI</h1>
+          <p class="tagline">Predicción agrícola con recomendaciones de suelo, clima y genética para rendimientos más altos.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" id="installButton" class="secondary hidden">Instalar app</button>
+        <button type="button" id="shareButton" class="secondary">Compartir</button>
+      </div>
+    </header>
+
+    <section class="hero-panel">
+      <div class="hero-copy">
+        <span class="eyebrow">Plataforma inteligente para cultivos</span>
+        <h2>Convierte datos agronómicos en decisiones rápidas y rentables.</h2>
+        <p>Modelos predictivos, recomendaciones contextuales y una experiencia preparada para escalar desde el campo hasta la operación.</p>
+        <div class="hero-badges">
+          <span class="hero-badge">📈 Rendimiento predictivo</span>
+          <span class="hero-badge">🌦️ Clima + suelo</span>
+          <span class="hero-badge">📱 PWA lista</span>
+        </div>
+        <div class="hero-actions">
+          <button type="button" id="runButton">Empezar análisis</button>
+          <button type="button" id="predictButton" class="secondary">Ver demo</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-label">Rendimiento</span>
+          <strong>+18%</strong>
+          <small>estimado</small>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Precisión</span>
+          <strong>94%</strong>
+          <small>modelo base</small>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Modo</span>
+          <strong>Offline</strong>
+          <small>disponible</small>
+        </div>
+      </div>
+    </section>
+
+    <div class="dashboard-shell">
+      <aside class="sidebar" aria-label="Navegación principal">
+        <div class="sidebar-brand">
+          <span class="sidebar-dot"></span>
+          <span>CultivosAI</span>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="nav-item active" href="#overview">Overview</a>
+          <a class="nav-item" href="#control">Control</a>
+          <a class="nav-item" href="#datos">Datos</a>
+          <a class="nav-item" href="#prediccion">Predicción</a>
+          <a class="nav-item" href="#historial">Historial</a>
+        </nav>
+      </aside>
+
+      <div class="dashboard-content">
+        <main>
+          <section class="panel" id="overview">
+        <div class="topbar">
+          <div>
+            <span class="badge">PWA lista</span>
+            <span class="badge">Offline</span>
+            <span class="badge">Usuario</span>
+          </div>
+          <div class="stat"><strong>Usuario:</strong> <span id="currentUserName">Invitado</span></div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="panel">
+            <h2>Control rápido</h2>
+            <p>Entrena el modelo con datos de ejemplo o realiza una predicción usando tus valores.</p>
+            <div class="actions">
+              <button type="button" id="runButton">Entrenar modelo base</button>
+              <button type="button" id="predictButton" class="secondary">Predicción personalizada</button>
+            </div>
+            <p class="stat"><strong>Exactitud estimada:</strong> <span id="modelScore">pendiente</span></p>
+          </div>
+
+          <div class="panel">
+            <h2>Usuario</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="userName">Nombre</label>
+                <input id="userName" type="text" placeholder="Ej. María López" />
+              </div>
+              <div class="form-group">
+                <label for="userEmail">Email</label>
+                <input id="userEmail" type="email" placeholder="nombre@dominio.com" />
+              </div>
+            </div>
+            <div class="actions">
+              <button type="button" id="saveUserButton">Guardar usuario</button>
+              <button type="button" id="loginButton" class="secondary">Iniciar sesión</button>
+              <button type="button" id="logoutButton" class="secondary">Cerrar sesión</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel feature-panel">
+        <h2>Características comerciales</h2>
+        <ul class="feature-list">
+          <li>Análisis predictivo de rendimiento con datos de suelo, clima y genética.</li>
+          <li>Recomendaciones inteligentes de fertilización, pH y riego.</li>
+          <li>Historial de usuario y predicciones guardadas en el dispositivo.</li>
+          <li>Modo offline y soporte de instalación como app web progresiva.</li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h2>Datos de cultivo</h2>
+        <div class="form-grid grid-2">
+          <div class="form-group">
+            <label for="categoriaCultivo">Categoría</label>
+            <select id="categoriaCultivo">
+              <option value="verdura">Verdura</option>
+              <option value="hortaliza">Hortaliza</option>
+              <option value="arbolFrutal">Árbol frutal</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cultivo">Cultivo</label>
+            <input id="cultivo" list="cultivoList" type="text" placeholder="Escribe cualquier cultivo" />
+            <datalist id="cultivoList"></datalist>
+          </div>
+          <div class="form-group">
+            <label for="region">Región</label>
+            <input id="region" type="text" value="Valle Central" />
+          </div>
+          <div class="form-group">
+            <label for="tipoSuelo">Tipo de suelo</label>
+            <select id="tipoSuelo">
+              <option value="arcilloso">arcilloso</option>
+              <option value="arenoso">arenoso</option>
+              <option value="limoso">limoso</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="textura">Textura</label>
+            <select id="textura">
+              <option value="media">media</option>
+              <option value="ligera">ligera</option>
+              <option value="pesada">pesada</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="ph">pH del suelo</label>
+            <input id="ph" type="number" step="0.1" value="6.0" />
+          </div>
+          <div class="form-group">
+            <label for="humedadBase">Humedad base (%)</label>
+            <input id="humedadBase" type="number" step="1" value="24" />
+          </div>
+          <div class="form-group">
+            <label for="materiaOrganica">Materia orgánica (%)</label>
+            <input id="materiaOrganica" type="number" step="0.1" value="3.0" />
+          </div>
+          <div class="form-group">
+            <label for="periodo">Periodo</label>
+            <select id="periodo">
+              <option value="primavera">primavera</option>
+              <option value="verano">verano</option>
+              <option value="otoño">otoño</option>
+              <option value="invierno">invierno</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="temperaturaMedia">Temperatura media (°C)</label>
+            <input id="temperaturaMedia" type="number" step="0.1" value="25.4" />
+          </div>
+          <div class="form-group">
+            <label for="lluviaMm">Lluvia (mm)</label>
+            <input id="lluviaMm" type="number" step="1" value="72" />
+          </div>
+          <div class="form-group">
+            <label for="radiacion">Radiación</label>
+            <input id="radiacion" type="number" step="1" value="430" />
+          </div>
+          <div class="form-group">
+            <label for="humedadRelativa">Humedad relativa (%)</label>
+            <input id="humedadRelativa" type="number" step="1" value="66" />
+          </div>
+          <div class="form-group">
+            <label for="vientoMs">Viento (m/s)</label>
+            <input id="vientoMs" type="number" step="0.1" value="2.0" />
+          </div>
+          <div class="form-group">
+            <label for="variedad">Variedad</label>
+            <input id="variedad" type="text" value="Híbrido A" />
+          </div>
+          <div class="form-group">
+            <label for="resistenciaPlagas">Resistencia a plagas</label>
+            <input id="resistenciaPlagas" type="number" step="0.1" value="0.8" />
+          </div>
+          <div class="form-group">
+            <label for="potencialRendimiento">Potencial de rendimiento</label>
+            <input id="potencialRendimiento" type="number" step="0.1" value="8.5" />
+          </div>
+          <div class="form-group">
+            <label for="fotosensibilidad">Fotosensibilidad</label>
+            <input id="fotosensibilidad" type="number" step="0.1" value="0.4" />
+          </div>
+          <div class="form-group">
+            <label for="nN">Nitrógeno (N)</label>
+            <input id="nN" type="number" step="1" value="110" />
+          </div>
+          <div class="form-group">
+            <label for="nP">Fósforo (P)</label>
+            <input id="nP" type="number" step="1" value="38" />
+          </div>
+          <div class="form-group">
+            <label for="nK">Potasio (K)</label>
+            <input id="nK" type="number" step="1" value="70" />
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="grid grid-2">
+          <div>
+            <h2>Predicción</h2>
+            <div class="output-card" id="predictionOutput">Haz clic en el botón para ver la predicción.</div>
+          </div>
+          <div>
+            <h2>Recomendaciones</h2>
+            <div class="output-card" id="recommendationsOutput">Haz clic en el botón para mostrar recomendaciones.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Visualización</h2>
+        <div class="output-card" id="chartOutput">La visualización aparecerá después de la predicción.</div>
+      </section>
+
+      <section class="panel">
+        <h2>Historial</h2>
+        <div class="output-card" id="historyOutput">Inicia sesión para guardar predicciones.</div>
+      </section>
+
+      <section class="panel disclaimer-panel">
+        <p>Esta aplicación ofrece análisis basados en datos y no sustituye la asesoría técnica profesional en agricultura. Utiliza las recomendaciones como apoyo para la toma de decisiones.</p>
+      </section>
+        </main>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div>Listo para instalar como app web progresiva en Android y iOS.</div>
+      <div class="badge">Viral-ready</div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="./app.js?v=4" defer></script>
+</body>
+</html>
+<body>

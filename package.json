@@ -1,0 +1,16 @@
+{
+  "name": "cultivosai",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "serve:ssl": "http-server -p 8443 --ssl --cert localhost+2.pem --key localhost+2-key.pem",
+    "lint": "echo 'No linters configured'"
+  },
+  "engines": {
+    "node": "20.x"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
